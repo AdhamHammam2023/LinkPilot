@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1224">
+<title>LinkPilot</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0b1020;--panel:#141a33;--fg:#eef1ff;--mut:#9aa4cc;--acc:#7c5cff;--ok:#2ecc8f;--bd:#27315c;--grad:linear-gradient(135deg,#7c5cff,#19c3e6)}
+@media (prefers-color-scheme:light){:root{--bg:#eef1fa;--panel:#fff;--fg:#141a36;--mut:#5a6590;--bd:#d9dff2}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
+.wrap{width:100%;max-width:440px;display:grid;gap:14px}
+.logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:6px}
+.logo img{width:52px;height:52px;border-radius:14px}
+.logo b{font-size:22px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:18px;display:grid;gap:10px}
+h1{font-size:18px;margin:0}
+p{margin:0;color:var(--mut)}
+.link{direction:ltr;font-size:12.5px;color:var(--mut);word-break:break-all;background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:10px;padding:8px 10px}
+button,a.btn{appearance:none;border:0;border-radius:12px;padding:13px 14px;font:inherit;font-weight:650;color:#fff;background:var(--grad);cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%}
+button.sec,a.sec{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+.ok{color:var(--ok);font-weight:700}
+.spin{width:22px;height:22px;border:3px solid color-mix(in srgb,var(--acc) 25%,transparent);border-top-color:var(--acc);border-radius:50%;animation:s .8s linear infinite;margin:auto}
+@keyframes s{to{transform:rotate(360deg)}}
+ol{margin:0;padding-inline-start:20px;color:var(--mut)}
+ol li{margin:3px 0}
+.pcs{display:grid;gap:8px}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><img src="icon-192.png" alt=""><b>LinkPilot</b></div>
+  <div id="out"></div>
+</div>
+<script>
+(()=>{
+const L={
+ar:{
+  sending:"بنبعت الرابط لـ LinkPilot على الكمبيوتر…",
+  pick:"تبعته لأنهي كمبيوتر؟",
+  nolink:"مافيش رابط في اللي اتشارك.",
+  notLinked:"الزرار لسه مش مربوط بكمبيوتر",
+  notLinkedHow:["على الكمبيوتر افتح LinkPilot ← «المشاركة» (Share) وامسح كود الـ QR بالموبايل.","في الصفحة اللي هتفتح دوس «تفعيل زرار المشاركة»."],
+  linked:n=>"اتربط بـ «"+n+"» ✓",
+  install:"ثبّت LinkPilot على الموبايل",
+  installWhy:"بعد التثبيت هتلاقي LinkPilot في قائمة «مشاركة» في أي تطبيق: يوتيوب، تيك توك، إنستجرام، فيسبوك، المتصفح… تدوس عليه والرابط يروح للكمبيوتر على طول.",
+  installBtn:"تثبيت",
+  installManual:"لو الزرار ماظهرش: قائمة المتصفح (⋮) ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
+  ready:"جاهز! شارك أي رابط واختار LinkPilot.",
+  back:"رجوع لصفحة الكمبيوتر",
+  open:"فتح",
+  forget:"إزالة",
+  computers:"الكمبيوترات المربوطة",
+  how:"إزاي تستخدمه",
+  howSteps:["افتح أي فيديو أو بوست في أي تطبيق.","دوس «مشاركة» واختار LinkPilot.","هتختار الجودة أو الصور، والتحميل يبدأ على الكمبيوتر (أو يرجعلك على الموبايل)."],
+  ios:"على الآيفون: سفاري مابيسمحش للمواقع تظهر في قائمة المشاركة. افتح صفحة الكمبيوتر وانسخ الرابط فيها.",
+  wifi:"لازم الموبايل يكون على نفس شبكة الواي فاي بتاعة الكمبيوتر، والمشاركة شغالة في LinkPilot."
+},
+en:{
+  sending:"Sending the link to LinkPilot on your computer…",
+  pick:"Send it to which computer?",
+  nolink:"There is no link in what was shared.",
+  notLinked:"The share button is not linked to a computer yet",
+  notLinkedHow:["On the computer open LinkPilot → Share and scan the QR code with this phone.","On the page that opens, tap “Turn on the share button”."],
+  linked:n=>"Linked to “"+n+"” ✓",
+  install:"Install LinkPilot on this phone",
+  installWhy:"Once installed, LinkPilot appears in the Share menu of every app: YouTube, TikTok, Instagram, Facebook, the browser… Tap it and the link goes straight to your computer.",
+  installBtn:"Install",
+  installManual:"No button? Browser menu (⋮) → “Install app” or “Add to Home screen”.",
+  ready:"All set! Share any link and pick LinkPilot.",
+  back:"Back to the computer's page",
+  open:"Open",
+  forget:"Remove",
+  computers:"Linked computers",
+  how:"How to use it",
+  howSteps:["Open any video or post in any app.","Tap Share and pick LinkPilot.","Choose the quality or the pictures; it downloads on the computer (or comes back to the phone)."],
+  ios:"On iPhone, Safari does not let web apps join the Share menu. Open the computer's page and paste the link there.",
+  wifi:"The phone must be on the same Wi-Fi as the computer, with Share turned on in LinkPilot."
+},
+fr:{
+  sending:"Envoi du lien à LinkPilot sur votre ordinateur…",
+  pick:"L’envoyer à quel ordinateur ?",
+  nolink:"Il n’y a pas de lien dans ce qui a été partagé.",
+  notLinked:"Le bouton Partager n’est relié à aucun ordinateur",
+  notLinkedHow:["Sur l’ordinateur, ouvrez LinkPilot → Partager et scannez le QR code avec ce téléphone.","Sur la page qui s’ouvre, touchez « Activer le bouton Partager »."],
+  linked:n=>"Relié à « "+n+" » ✓",
+  install:"Installer LinkPilot sur ce téléphone",
+  installWhy:"Une fois installé, LinkPilot apparaît dans le menu Partager de toutes les applis : YouTube, TikTok, Instagram, Facebook, le navigateur… Touchez-le et le lien part directement vers votre ordinateur.",
+  installBtn:"Installer",
+  installManual:"Pas de bouton ? Menu du navigateur (⋮) → « Installer l’application » ou « Ajouter à l’écran d’accueil ».",
+  ready:"C’est prêt ! Partagez un lien et choisissez LinkPilot.",
+  back:"Retour à la page de l’ordinateur",
+  open:"Ouvrir",
+  forget:"Retirer",
+  computers:"Ordinateurs reliés",
+  how:"Comment l’utiliser",
+  howSteps:["Ouvrez une vidéo ou une publication dans n’importe quelle appli.","Touchez Partager et choisissez LinkPilot.","Choisissez la qualité ou les photos ; le téléchargement se fait sur l’ordinateur (ou revient au téléphone)."],
+  ios:"Sur iPhone, Safari ne laisse pas les applis web rejoindre le menu Partager. Ouvrez la page de l’ordinateur et collez-y le lien.",
+  wifi:"Le téléphone doit être sur le même Wi-Fi que l’ordinateur, avec Partager activé dans LinkPilot."
+},
+es:{
+  sending:"Enviando el enlace a LinkPilot en tu ordenador…",
+  pick:"¿A qué ordenador lo envío?",
+  nolink:"No hay ningún enlace en lo que se compartió.",
+  notLinked:"El botón Compartir aún no está vinculado a un ordenador",
+  notLinkedHow:["En el ordenador abre LinkPilot → Compartir y escanea el código QR con este móvil.","En la página que se abre, toca «Activar el botón Compartir»."],
+  linked:n=>"Vinculado a «"+n+"» ✓",
+  install:"Instalar LinkPilot en este móvil",
+  installWhy:"Una vez instalado, LinkPilot aparece en el menú Compartir de todas las apps: YouTube, TikTok, Instagram, Facebook, el navegador… Tócalo y el enlace va directo a tu ordenador.",
+  installBtn:"Instalar",
+  installManual:"¿No aparece el botón? Menú del navegador (⋮) → «Instalar aplicación» o «Añadir a pantalla de inicio».",
+  ready:"¡Listo! Comparte cualquier enlace y elige LinkPilot.",
+  back:"Volver a la página del ordenador",
+  open:"Abrir",
+  forget:"Quitar",
+  computers:"Ordenadores vinculados",
+  how:"Cómo usarlo",
+  howSteps:["Abre cualquier vídeo o publicación en cualquier app.","Toca Compartir y elige LinkPilot.","Elige la calidad o las fotos; se descarga en el ordenador (o vuelve al móvil)."],
+  ios:"En iPhone, Safari no deja que las apps web entren en el menú Compartir. Abre la página del ordenador y pega el enlace allí.",
+  wifi:"El móvil debe estar en la misma Wi-Fi que el ordenador, con Compartir activado en LinkPilot."
+}};
+// The language LinkPilot uses on the computer (sent when linking), else the phone's.
+const pairLang=(()=>{try{const h=location.hash;if(!h.startsWith("#pair="))return"";const s=h.slice(6).replace(/-/g,"+").replace(/_/g,"/");return String(JSON.parse(decodeURIComponent(escape(atob(s)))).l||"")}catch(e){return""}})();
+if(pairLang&&L[pairLang]){try{localStorage.setItem("lp.lang",pairLang)}catch(e){}}
+let lang=pairLang||(()=>{try{return localStorage.getItem("lp.lang")||""}catch(e){return""}})()||(navigator.language||"en").slice(0,2).toLowerCase();
+const T=L[lang]||L.en;if(!L[lang])lang="en";
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+const out=document.getElementById("out");
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const card=(...kids)=>{const c=mk("div","card");kids.forEach(k=>k&&c.appendChild(k));out.appendChild(c);return c};
+const load=()=>{try{return JSON.parse(localStorage.getItem("lp.pcs")||"[]").filter(p=>p&&/^https?:\/\//.test(p.u))}catch(e){return[]}};
+const save=l=>{try{localStorage.setItem("lp.pcs",JSON.stringify(l))}catch(e){}};
+const go=(pc,link)=>{location.replace(pc.u+"#share="+encodeURIComponent(link))};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;const b=document.getElementById("inst");if(b)b.hidden=false});
+
+// 1) Linking: the computer's page sends us here with #pair=<base64url JSON {u, n}>.
+const h=location.hash;
+if(h.startsWith("#pair=")){
+  try{
+    const s=h.slice(6).replace(/-/g,"+").replace(/_/g,"/");
+    const j=JSON.parse(decodeURIComponent(escape(atob(s))));
+    if(j&&/^https?:\/\/[^/]+\/[A-Za-z0-9]{20,64}\/$/.test(j.u)){
+      const l=load().filter(p=>p.n!==j.n&&p.u!==j.u);l.unshift({u:j.u,n:String(j.n||"LinkPilot").slice(0,60),at:Date.now()});save(l.slice(0,5));
+      history.replaceState(null,"",location.pathname);
+      card(mk("h1","ok",T.linked(j.n||"LinkPilot")),standalone?mk("p","",T.ready):null);
+      if(!standalone){
+        const b=mk("button","",T.installBtn);b.id="inst";b.hidden=!deferred;b.onclick=async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;if(r&&r.outcome==="accepted"){b.hidden=true}};
+        card(mk("h1","",T.install),mk("p","",ios?T.ios:T.installWhy),ios?null:b,ios?null:mk("small","",T.installManual));
+      }
+      const a=mk("a","btn sec",T.back);a.href=j.u+"#linked=1";card(a);
+      return;
+    }
+  }catch(e){}
+}
+
+// 2) Shared from another app: ?url=…&text=…&title=…
+const q=new URLSearchParams(location.search);
+if(q.has("url")||q.has("text")||q.has("title")){
+  const all=[q.get("url"),q.get("text"),q.get("title")].filter(Boolean).join(" ");
+  const m=all.match(/https?:\/\/[^\s"'<>]+/i)||all.match(/magnet:\?[^\s"'<>]+/i);
+  const link=m?m[0].replace(/[),.;!?]+$/,""):"";
+  const pcs=load();
+  if(!link){card(mk("h1","",T.nolink),mk("div","link",all.slice(0,300)));return}
+  if(pcs.length===1){card(mk("div","spin"),mk("p","",T.sending),mk("div","link",link));setTimeout(()=>go(pcs[0],link),60);return}
+  if(pcs.length>1){
+    const list=mk("div","pcs");for(const p of pcs){const b=mk("button","",p.n);b.onclick=()=>go(p,link);list.appendChild(b)}
+    card(mk("h1","",T.pick),mk("div","link",link),list);return;
+  }
+  const ol=mk("ol");T.notLinkedHow.forEach(s=>ol.appendChild(mk("li","",s)));
+  card(mk("h1","",T.notLinked),ol);return;
+}
+
+// 3) Opened by itself: linked computers and how it works.
+const pcs=load();
+if(pcs.length){
+  const list=mk("div","pcs");
+  for(const p of pcs){
+    const row=mk("div");row.style.cssText="display:flex;gap:8px;align-items:center";
+    const a=mk("a","btn",p.n);a.href=p.u;a.style.flex="1";
+    const x=mk("button","sec",T.forget);x.style.width="auto";x.onclick=()=>{save(load().filter(o=>o.u!==p.u));row.remove()};
+    row.appendChild(a);row.appendChild(x);list.appendChild(row);
+  }
+  card(mk("h1","",T.computers),list);
+  const ol=mk("ol");T.howSteps.forEach(s=>ol.appendChild(mk("li","",s)));
+  card(mk("h1","",T.how),ol,mk("small","",T.wifi));
+  if(!standalone&&!ios){const b=mk("button","",T.installBtn);b.id="inst";b.hidden=!deferred;b.onclick=()=>deferred&&deferred.prompt();card(mk("h1","",T.install),mk("p","",T.installWhy),b,mk("small","",T.installManual))}
+}else{
+  const ol=mk("ol");T.notLinkedHow.forEach(s=>ol.appendChild(mk("li","",s)));
+  card(mk("h1","",T.notLinked),ol,mk("small","",ios?T.ios:T.wifi));
+}
+})();
+</script>
+</body>
+</html>
