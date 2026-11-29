@@ -3,6 +3,21 @@
 All notable changes to LinkPilot. The newest version is at the top.
 Download any version from [Releases](https://github.com/AdhamHammam2023/LinkPilot/releases).
 
+## [0.7.0] — 2026-11-29
+
+- **Pictures and albums from any site** — Paste a post, album or board (Facebook, Instagram, Pinterest, X, Reddit, TikTok photo posts, Tumblr, Flickr, Imgur, Bluesky and more) and get all its pictures at once, numbered 01, 02, 03… in the post's order. Save as separate pictures, one ZIP or one PDF. Uses gallery-dl (GPL-2.0, downloaded on first use and checked against its SHA-256).
+- **"Share to LinkPilot" on Android** — A small installable web app joins the phone's Share menu and hands any link to the computer's Share page, which shows its qualities or pictures.
+- **Course mode** — Playlists downloaded as numbered lessons with a Courses page: progress, a ✓ per lesson (also ticked by watching to the end), notes, and "Continue".
+- **Quran** — More than 240 reciters from mp3quran.net; any surahs or the whole Quran as "001 - Al-Fatihah.mp3".
+- **Pictures button, stories and highlights** — The extension shows a “Post pictures” button on Facebook, Instagram and Pinterest posts, plus page buttons for Instagram stories and highlights, Facebook stories and whole Pinterest boards. Sites that need a sign-in ask once for permission to use the browser's cookies (they go only to LinkPilot on the computer).
+- **Weak internet mode** — Six connection drops within two minutes cap downloads at 3 connections (no booster) until the line has been calm for 5 minutes; long videos get a lighter quality suggested in the video window, with the size saved.
+- **Send LinkPilot to a friend** — A QR code of a page on your Wi-Fi that hands out the official installer (fetched once, SHA-256 checked) or, offline, a portable copy of the installed program without user data.
+- **Phone page and share button in every language** — Arabic, English, French and Spanish; the share button follows LinkPilot's language.
+- **Notifications open what they are about** — Clicking a Windows notification opens LinkPilot at the finished or failed download (selected), Subscriptions, the component update, Share or the chat.
+- **YouTube: fallback clients fixed** — After a slowed-down download LinkPilot now retries with `ios_producer` plus yt-dlp's default clients (the old `tv,mweb` only got 360p with yt-dlp 2026.11.23). Streams that just ended (post-live) are downloaded from their start. The full installer ships yt-dlp 2026.11.23.
+- **The extension updates itself** — Chromium browsers reload the unpacked extension when LinkPilot's folder holds a newer one (checked through the native host at browser start and every 10 minutes; LinkPilot is never started for it).
+- **Component updates explain themselves** — The official release notes of yt-dlp, gallery-dl, Deno and FFmpeg are summarised: important changes, fixes for the sites you use, new sites, and new abilities LinkPilot could use (also written to component-updates.md).
+
 ## [0.6.1] — 2026-11-23
 
 - **New recording panel** — Pick the kind, the quality (YouTube, up to 4K) and the sound quality, then "Start recording". While recording: big timer, pause / resume, save, start over, cancel. Opening another video ends the recording and saves what was recorded of the first one. The bar's ✕ hides it on the current video only (it used to hide the whole site) and is not shown while recording; a site hidden earlier gets a "show the button again" button on the popup's first page.

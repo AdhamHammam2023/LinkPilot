@@ -116,6 +116,18 @@ Press **Share**, scan the QR code with the phone camera, and a page opens where 
 
 Turn on "Save WhatsApp statuses" in the extension to keep any status you view on WhatsApp Web. The built-in speed test measures your own line directly with an animated gauge. If a download fails, ⋮ → Diagnose checks the internet, the server, the link and the disk, and offers a one-click fix.
 
+### 🖼️ Pictures, albums, stories and highlights
+Paste a post, album or board from Facebook, Instagram, Pinterest, X, Reddit, TikTok and many more, and every picture downloads at once, numbered **01, 02, 03… in the post's order**, as separate pictures, **one ZIP** or **one PDF**. In the browser a **Post pictures** button sits on posts, Instagram profiles get **Stories** and **All highlights**, and Pinterest boards download whole.
+
+### 📲 Share to LinkPilot from any app
+On Android, LinkPilot joins the phone's **Share** menu: share a video or post from YouTube, TikTok, Instagram or Facebook and it opens on your computer with its qualities or pictures.
+
+### 🎓 Courses and the Quran
+Download a playlist in **Course mode**: numbered lessons, progress, a ✓ per lesson, notes and "Continue". The **Quran** page has more than 240 reciters: some surahs or the whole Quran, each surah named and numbered.
+
+### 📶 Weak internet? Send it to a friend
+When your line keeps dropping, LinkPilot uses fewer connections until it is steady and suggests a lighter quality for long videos. **Send LinkPilot to a friend** shows a QR code: they scan it on your Wi-Fi and download LinkPilot from your computer.
+
 ### 🧭 A clean, modern look
 A downloads table with pictures of your videos, progress, speed and time left, sorting by any column, drag-to-select with one bar for many downloads, a details panel, a right-click menu on every download, and a window per download with its connections. Dark and light themes, Arabic, English, French and Spanish.
 
