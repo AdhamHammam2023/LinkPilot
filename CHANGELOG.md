@@ -3,6 +3,11 @@
 All notable changes to LinkPilot. The newest version is at the top.
 Download any version from [Releases](https://github.com/AdhamHammam2023/LinkPilot/releases).
 
+## [0.7.2] — 2026-12-06
+
+- **Fixed: the download window never opened** — With "Hardware acceleration for the interface (GPU)" on, the download window and the small floating window failed to open (WebView2 refuses a second window whose browser switches differ from the first one's). All windows now share one set of switches; the GPU setting applies after a restart.
+- **A dot on running tools** — The tool row under the sidebar marks what is working now: Wi-Fi sharing, sending LinkPilot to a friend, the VPN, the speed test, converting and sending (a breathing dot while busy).
+
 ## [0.7.1] — 2026-12-06
 
 - **One file from inside a ZIP** — For a ZIP link, "Pick files from inside the ZIP" reads only the archive's table of contents with range requests (ZIP and ZIP64, archives with a prefix, UTF-8 / CP437 / Info-ZIP Unicode names) and lists its files; each chosen file is downloaded as a normal download of just its bytes (all connections, pause / resume), then unpacked (stored or deflate) and checked with its CRC-32. Several files keep the archive's folder layout. Tested on Blender's 366 MB ZIP: 5,518 files listed after reading 1 MB; the launcher taken out alone has a valid signature.
